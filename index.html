@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14141d">
+<title>لَمّة | LAMMA</title>
+<link rel="icon" href="assets/lamma.jpg">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><img src="assets/lamma.jpg" alt="رمز لمة" class="brand-image"><div><h1>لَمّة <span>LAMMA</span></h1><small>مكان يجمعنا</small></div></div>
+    <span class="status" id="status" role="status">جاري التحميل...</span>
+  </header>
+  <section id="login" class="login-layout">
+    <div class="hero">
+      <img src="assets/lamma.jpg" alt="فقاعات دردشة ذهبية وبنفسجية تتوسطها لمسة حب">
+      <div class="hero-text"><h2>الكلام الحلو بيقربنا.</h2><p>دردش، اضحك، وخلّي أصحابك أقرب.</p></div>
+    </div>
+    <div class="login-form">
+      <h2>أهلاً بيك في لَمّة</h2><p class="muted">اختار طريقة الدخول وابدأ الدردشة مع أصحابك.</p>
+      <form id="loginForm">
+        <label for="username">اسم المستخدم</label>
+        <input id="username" placeholder="مثلاً: أحمد" maxlength="40" autocomplete="nickname" required>
+        <button class="primary" id="loginButton" type="submit">دخول الدردشة <span>←</span></button>
+      </form>
+      <button type="button" id="googleButton" class="google"><strong aria-hidden="true">G</strong> دخول بحساب Google / Gmail</button>
+      <button type="button" id="emailToggle" class="email-toggle" aria-expanded="false" aria-controls="emailPanel">✉ دخول أو إنشاء حساب بالبريد</button>
+      <section id="emailPanel" class="email-panel" hidden>
+        <div class="auth-tabs" role="group" aria-label="طريقة التسجيل">
+          <button type="button" id="emailSignInTab" class="active" aria-pressed="true">تسجيل الدخول</button>
+          <button type="button" id="emailSignUpTab" aria-pressed="false">حساب جديد</button>
+        </div>
+        <form id="emailForm">
+          <div id="registerName" class="auth-field" hidden>
+            <label for="emailName">الاسم الظاهر في الدردشة</label>
+            <input id="emailName" placeholder="اسمك" maxlength="40" autocomplete="nickname">
+          </div>
+          <label for="emailAddress">البريد الإلكتروني</label>
+          <input id="emailAddress" type="email" dir="ltr" placeholder="name@gmail.com" autocomplete="email" required>
+          <label for="emailPassword">كلمة مرور حساب لَمّة</label>
+          <input id="emailPassword" type="password" dir="ltr" placeholder="كلمة مرور حسابك هنا" autocomplete="current-password" required>
+          <div id="confirmPasswordField" class="auth-field" hidden>
+            <label for="confirmPassword">تأكيد كلمة المرور</label>
+            <input id="confirmPassword" type="password" dir="ltr" autocomplete="new-password">
+          </div>
+          <button type="submit" class="primary" id="emailSubmit">دخول بالبريد</button>
+          <button type="button" id="resetPassword" class="text-action">نسيت كلمة المرور؟</button>
+        </form>
+        <small>استخدم كلمة مرور مستقلة لحساب لَمّة، وليس كلمة مرور Google.</small>
+      </section>
+      <section id="verifyPanel" class="verify-panel" hidden>
+        <b>أكد بريدك الإلكتروني</b>
+        <p>افتح رسالة التأكيد في بريدك، واضغط رابط التفعيل ثم اضغط الزر التالي.</p>
+        <button class="primary" id="checkVerification" type="button">تم التأكيد، ادخل الدردشة</button>
+        <button id="resendVerification" class="text-action" type="button">إعادة إرسال رابط التأكيد</button>
+        <button id="cancelVerification" class="text-action" type="button">استخدام حساب آخر</button>
+      </section>
+      <p id="loginError" class="error" role="alert"></p>
+      <p id="authNotice" class="auth-notice" role="status"></p>
+      <p id="demoNote" class="notice" hidden>وضع تجريبي محلي. تسجيل Google والبريد يحتاج إلى إعداد Firebase. اتبع شرح README.txt؛ لن يتم إنشاء حساب حقيقي في الوضع التجريبي.</p>
+    </div>
+  </section>
+  <section id="chat" class="chat-layout" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top"><div class="person-avatar self" id="myAvatar"></div><div class="my-info"><b id="myName"></b><small>حسابك</small></div><button id="logout" type="button" class="icon-button" title="تسجيل الخروج" aria-label="تسجيل الخروج">↪</button></div>
+      <div class="side-content">
+        <button class="room-button selected" id="publicRoom" type="button"><img src="assets/lamma.jpg" alt=""><span><b>الغرفة العامة</b><small>دردشة الكل</small></span><span class="room-arrow">‹</span></button>
+        <div class="side-heading"><h2>الدردشة الخاصة</h2><span>🔒</span></div>
+        <input id="peopleSearch" placeholder="ابحث عن اسم..." aria-label="ابحث عن مستخدم">
+        <div id="peopleList" class="people-list" aria-label="المستخدمون"></div>
+      </div>
+    </aside>
+    <section id="conversation" class="conversation">
+      <div class="chat-header">
+        <button type="button" class="icon-button mobile-back" id="mobileBack" aria-label="عرض الدردشات">→</button>
+        <img src="assets/lamma.jpg" class="chat-image" id="roomImage" alt="">
+        <div id="roomAvatar" class="person-avatar" hidden></div>
+        <div class="room-details"><h2 id="roomTitle">الغرفة العامة</h2><small id="roomSubtitle">الرسائل مرئية للجميع</small></div>
+        <button type="button" id="themeButton" class="theme-button" aria-expanded="false">◐ <span>الخلفية</span></button>
+      </div>
+      <div class="theme-menu" id="themeMenu" hidden>
+        <div><b>خلفية المحادثة</b><small>التغيير عندك فقط · لكل محادثة خلفية مستقلة</small></div>
+        <div id="themeOptions" class="theme-options"></div>
+      </div>
+      <div id="messages" class="messages" role="log" aria-live="polite" data-theme="midnight"></div>
+      <p id="chatError" class="error chat-error" role="alert"></p>
+      <div class="compose-area">
+        <div id="emojiPanel" class="emoji-panel" hidden><div class="panel-title"><b>الإيموجي</b><button class="close-button" type="button" id="closeEmoji" aria-label="إغلاق">×</button></div><div id="emojiGrid" class="emoji-grid"></div></div>
+        <form id="messageForm" class="composer">
+          <button id="emojiButton" class="icon-button emoji-button" type="button" aria-label="اختر إيموجي" aria-expanded="false">😊</button>
+          <input id="messageInput" placeholder="اكتب رسالة..." dir="auto" maxlength="500" aria-label="اكتب رسالة" autocomplete="off" required>
+          <button id="sendButton" class="primary send-button" type="submit" aria-label="إرسال">إرسال <span>←</span></button>
+        </form>
+      </div>
+    </section>
+  </section>
+</main>
+</body>
+</html>
