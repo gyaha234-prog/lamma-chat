@@ -422,3 +422,222 @@ body {
 [hidden] {
   display: none !important;
 }
+/* ===== LAMMA - Royal Neon Chat ===== */
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: 22px;
+  background:
+    radial-gradient(ellipse at top right, #54228a55, transparent 55%),
+    radial-gradient(ellipse at bottom left, #9b398b22, transparent 45%),
+    #100b1c;
+}
+
+/* حاوية الرسالة بدون إطار خارجي */
+.messages .message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 85%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  position: relative;
+}
+
+/* رسائلك ناحية اليمين */
+.messages .message.mine {
+  align-self: flex-end;
+  align-items: flex-end;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* اسم العضو والوقت */
+.messages .message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  padding: 0 5px;
+  color: #d9c5ee;
+  font-size: 12px;
+}
+
+.messages .message-meta button {
+  border: none;
+  background: transparent;
+  color: #ffd477;
+  font-weight: 800;
+  padding: 0;
+  box-shadow: none;
+}
+
+.messages .message-meta time {
+  color: #b9a5ce;
+  font-size: 10px;
+}
+
+/* الفقاعة على قد الكلام */
+.messages .message .bubble {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 17px;
+  border-radius: 18px;
+  border: 1px solid #ce93ff;
+  color: #ffffff;
+  background: linear-gradient(
+    145deg, #50316b, #291b40
+  );
+  box-shadow:
+    0 0 8px #b45aff66,
+    0 0 20px #9b4dff33,
+    inset 0 1px 4px #ffffff22;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* رسائلك بإطار ذهبي */
+.messages .message.mine .bubble {
+  background: linear-gradient(
+    145deg, #69377f, #382047
+  );
+  border-color: #ffd477;
+  box-shadow:
+    0 0 8px #ffc45a66,
+    0 0 18px #ffb34733,
+    inset 0 1px 4px #ffe4a333;
+}
+
+/* القلب المضيء على حافة الرسالة */
+.messages .message .bubble::after {
+  content: "♥";
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  color: #f5b5ff;
+  font-size: 15px;
+  line-height: 1;
+  text-shadow:
+    0 0 6px #e45cff,
+    0 0 12px #b14aff;
+  pointer-events: none;
+}
+
+.messages .message.mine .bubble::after {
+  color: #ffdf90;
+  text-shadow:
+    0 0 6px #ffbd45,
+    0 0 12px #ff9d32;
+}
+
+/* أزرار التفاعل والحذف */
+.messages .message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.messages .message-actions button,
+.messages .reactions-pop button {
+  background: #291b3b;
+  border: 1px solid #9764c5;
+  color: #fff;
+  border-radius: 12px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.messages .reactions-pop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px;
+  background: #251634;
+  border: 1px solid #c58bff;
+  border-radius: 15px;
+  box-shadow: 0 0 15px #a34cff55;
+}
+
+/* قائمة الأعضاء */
+.person-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #9259c7;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #38214e, #20152e);
+  color: white;
+  text-align: right;
+}
+
+.person-button:hover,
+.person-button.selected {
+  border-color: #ffd477;
+  box-shadow: 0 0 14px #b66aff66;
+}
+
+.person-info b,
+.person-info small {
+  display: block;
+}
+
+/* قائمة الغرف */
+.room-button {
+  border: 1px solid #ae77ef;
+  box-shadow: 0 0 10px #a34cff33;
+}
+
+/* الثيمات */
+.messages[data-theme="ocean"] {
+  background: radial-gradient(circle at top right, #125477, #081d32);
+}
+
+.messages[data-theme="rose"] {
+  background: radial-gradient(circle at top right, #72304e, #291322);
+}
+
+.messages[data-theme="forest"] {
+  background: radial-gradient(circle at top right, #245a43, #10271f);
+}
+
+.messages[data-theme="sunset"] {
+  background: radial-gradient(circle at top right, #793c34, #291725);
+}
+
+.messages[data-theme="stars"] {
+  background: radial-gradient(circle at top right, #40377b, #100d29);
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+  .messages {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .messages .message {
+    max-width: 88%;
+  }
+
+  .messages .message .bubble {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
