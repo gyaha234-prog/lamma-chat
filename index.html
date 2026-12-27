@@ -614,6 +614,8 @@
           <small>حسابك</small>
         </div>
 
+        <button id="settingsButton" type="button" class="icon-button" title="الإعدادات" aria-label="الإعدادات">⚙</button>
+
         <button id="logout"
                 type="button"
                 class="icon-button"
@@ -737,6 +739,8 @@
 
         <div class="chat-header-actions">
 
+          <button type="button" id="blockUserButton" class="theme-button" hidden>⊘ <span>حظر العضو</span></button>
+
           <button type="button"
                   id="themeButton"
                   class="theme-button"
@@ -850,6 +854,17 @@
   </section>
 
 </main>
+
+<!-- إعدادات الحساب -->
+<div id="settingsOverlay" class="settings-overlay" hidden>
+  <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-heading"><div><h2 id="settingsTitle">إعدادات لَمّة</h2><p>تحكم في حسابك وخصوصيتك</p></div><button type="button" id="closeSettings" class="icon-button" aria-label="إغلاق">×</button></div>
+    <div class="settings-section"><h3>الحساب</h3><label for="settingsName">الاسم الظاهر</label><div class="settings-inline"><input id="settingsName" maxlength="40" placeholder="اسمك الجديد"><button type="button" id="saveNameButton" class="primary">حفظ الاسم</button></div><small id="nameChangeHint">يمكنك تغيير الاسم مرة كل 30 يومًا.</small></div>
+    <div class="settings-section"><h3>الخصوصية والظهور</h3><label class="settings-switch"><span><b>إخفاء حسابي من قائمة الأعضاء</b><small>لن يظهر اسمك للأعضاء الآخرين في القائمة.</small></span><input type="checkbox" id="hideProfileToggle"></label></div>
+    <div class="settings-section"><h3>الأعضاء المحظورون</h3><div id="blockedUsersList" class="blocked-users-list"><small>جاري تحميل القائمة...</small></div></div>
+    <p id="settingsMessage" class="settings-message" role="status"></p>
+  </section>
+</div>
 
 </body>
 </html>
