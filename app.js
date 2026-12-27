@@ -1,3 +1,4 @@
+
 // لَمّة LAMMA — HTML + CSS + JavaScript + Firebase
 // بدون خادم Node.js
 
@@ -15,69 +16,14 @@ const appKey = "lamma:v2:";
 const reactions = ["👍", "❤️", "😂", "😮", "😢", "😡"];
 
 const emojis = [
-  "😀",
-  "😃",
-  "😄",
-  "😁",
-  "😆",
-  "😂",
-  "🤣",
-  "😊",
-  "🙂",
-  "😉",
-  "😍",
-  "🥰",
-  "😘",
-  "😎",
-  "🤩",
-  "🥳",
-  "😅",
-  "😇",
-  "🤔",
-  "😮",
-  "😴",
-  "😭",
-  "😢",
-  "😡",
-  "🤯",
-  "🙈",
-  "🤍",
-  "❤️",
-  "🩷",
-  "💜",
-  "💙",
-  "💚",
-  "💛",
-  "🔥",
-  "✨",
-  "💯",
-  "👍",
-  "👎",
-  "🙌",
-  "👏",
-  "🤝",
-  "🙏",
-  "💪",
-  "👋",
-  "✌️",
-  "🎉",
-  "🎂",
-  "🎁",
-  "🌹",
-  "🌙",
-  "☀️",
-  "⭐",
-  "🐱",
-  "🐶",
-  "☕",
-  "🍕",
-  "🍫",
-  "🎵",
-  "⚽",
-  "💬",
-  "🫶",
-  "🤍",
-  "👀",
+  "😀", "😃", "😄", "😁", "😆", "😂", "🤣", "😊",
+  "🙂", "😉", "😍", "🥰", "😘", "😎", "🤩", "🥳",
+  "😅", "😇", "🤔", "😮", "😴", "😭", "😢", "😡",
+  "🤯", "🙈", "🤍", "❤️", "🩷", "💜", "💙", "💚",
+  "💛", "🔥", "✨", "💯", "👍", "👎", "🙌", "👏",
+  "🤝", "🙏", "💪", "👋", "✌️", "🎉", "🎂", "🎁",
+  "🌹", "🌙", "☀️", "⭐", "🐱", "🐶", "☕", "🍕",
+  "🍫", "🎵", "⚽", "💬", "🫶", "🤍", "👀",
 ];
 
 const themes = [
@@ -105,6 +51,7 @@ let latestMessages = [];
 let unsubscribeMessages = null;
 let unsubscribePeople = null;
 let unsubscribeTotoPrivate = null;
+
 let publicRoomMessages = [];
 let privateTotoMessages = [];
 
@@ -203,7 +150,8 @@ function profileFor(id) {
 
 function explain(error) {
   const map = {
-    "permission-denied": "مفيش صلاحية. اتأكد إنك نشرت قواعد Firestore الجديدة.",
+    "permission-denied":
+      "مفيش صلاحية. اتأكد إنك نشرت قواعد Firestore الجديدة.",
 
     "auth/operation-not-allowed":
       "فعّل طريقة التسجيل المطلوبة من Firebase Authentication.",
@@ -211,38 +159,51 @@ function explain(error) {
     "auth/unauthorized-domain":
       "ضيف دومين الموقع ضمن Authorized domains في Firebase.",
 
-    "auth/popup-blocked": "اسمح بفتح نافذة Google في المتصفح وحاول تاني.",
+    "auth/popup-blocked":
+      "اسمح بفتح نافذة Google في المتصفح وحاول تاني.",
 
-    "auth/popup-closed-by-user": "تم إغلاق نافذة تسجيل الدخول.",
+    "auth/popup-closed-by-user":
+      "تم إغلاق نافذة تسجيل الدخول.",
 
-    "auth/network-request-failed": "اتأكد من اتصال الإنترنت.",
+    "auth/network-request-failed":
+      "اتأكد من اتصال الإنترنت.",
 
-    "auth/invalid-api-key": "راجع إعدادات firebase-config.js.",
+    "auth/invalid-api-key":
+      "راجع إعدادات firebase-config.js.",
 
-    "auth/invalid-email": "اكتب بريدًا إلكترونيًا صحيحًا.",
+    "auth/invalid-email":
+      "اكتب بريدًا إلكترونيًا صحيحًا.",
 
-    "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحين.",
+    "auth/invalid-credential":
+      "البريد أو كلمة المرور غير صحيحين.",
 
-    "auth/user-not-found": "تعذر الدخول. راجع البريد وكلمة المرور.",
+    "auth/user-not-found":
+      "تعذر الدخول. راجع البريد وكلمة المرور.",
 
-    "auth/wrong-password": "تعذر الدخول. راجع البريد وكلمة المرور.",
+    "auth/wrong-password":
+      "تعذر الدخول. راجع البريد وكلمة المرور.",
 
-    "auth/email-already-in-use": "البريد مستخدم بالفعل.",
+    "auth/email-already-in-use":
+      "البريد مستخدم بالفعل.",
 
-    "auth/weak-password": "اختر كلمة مرور أقوى.",
+    "auth/weak-password":
+      "اختر كلمة مرور أقوى.",
 
     "auth/password-does-not-meet-requirements":
       "كلمة المرور لا توافق شروط Firebase.",
 
-    "auth/too-many-requests": "محاولات كتير. انتظر شوية وحاول تاني.",
+    "auth/too-many-requests":
+      "محاولات كتير. انتظر شوية وحاول تاني.",
 
     "auth/account-exists-with-different-credential":
       "الحساب موجود بطريقة دخول مختلفة.",
 
-    "auth/user-disabled": "الحساب موقوف.",
+    "auth/user-disabled":
+      "الحساب موقوف.",
   };
 
-  return map[error?.code] || "تعذر الاتصال أو تنفيذ العملية. حاول تاني.";
+  return map[error?.code] || error?.message ||
+    "تعذر الاتصال أو تنفيذ العملية. حاول تاني.";
 }
 
 function closePanels() {
@@ -346,7 +307,8 @@ function requireFirebase() {
 
 function cleanName(name) {
   return (
-    (typeof name === "string" ? name.trim().slice(0, 40) : "") || "عضو لمة"
+    (typeof name === "string" ? name.trim().slice(0, 40) : "") ||
+    "عضو لمة"
   );
 }
 
@@ -454,7 +416,10 @@ $("loginForm").onsubmit = async (event) => {
     } else {
       await setupFirebase();
 
-      if (firebase.auth.currentUser && !firebase.auth.currentUser.isAnonymous) {
+      if (
+        firebase.auth.currentUser &&
+        !firebase.auth.currentUser.isAnonymous
+      ) {
         await firebase.signOut(firebase.auth);
       }
 
@@ -496,7 +461,10 @@ $("googleButton").onclick = async () => {
       prompt: "select_account",
     });
 
-    const { user } = await firebase.signInWithPopup(firebase.auth, provider);
+    const { user } = await firebase.signInWithPopup(
+      firebase.auth,
+      provider,
+    );
 
     await verifiedEntry(user);
   } catch (error) {
@@ -619,7 +587,6 @@ $("resetPassword").onclick = async () => {
 
   if (!email || !$("emailAddress").checkValidity()) {
     authMessage("اكتب بريدك الإلكتروني أولًا.", true);
-
     return;
   }
 
@@ -631,7 +598,9 @@ $("resetPassword").onclick = async () => {
 
     await firebase.sendPasswordResetEmail(firebase.auth, email);
 
-    authMessage("لو البريد مرتبط بحساب، هيوصلك رابط استعادة كلمة المرور.");
+    authMessage(
+      "لو البريد مرتبط بحساب، هيوصلك رابط استعادة كلمة المرور.",
+    );
   } catch (error) {
     authMessage(
       error?.code === "auth/user-not-found"
@@ -689,7 +658,9 @@ $("resendVerification").onclick = async () => {
 
     await firebase.sendEmailVerification(pendingEmailUser);
 
-    authMessage("تم إرسال رابط التأكيد مرة تانية. راجع البريد المزعج.");
+    authMessage(
+      "تم إرسال رابط التأكيد مرة تانية. راجع البريد المزعج.",
+    );
   } catch (error) {
     authMessage(explain(error), true);
   } finally {
@@ -726,23 +697,40 @@ async function enter(profile) {
 
     write("people", directory);
   } else {
-    await firebase.setDoc(firebase.doc(firebase.db, "profiles", profile.uid), {
-      name: profile.name,
-    }, { merge: true });
+    await firebase.setDoc(
+      firebase.doc(firebase.db, "profiles", profile.uid),
+      {
+        name: profile.name,
+      },
+      {
+        merge: true,
+      },
+    );
   }
 
   me = profile;
   myProfileData = { name: profile.name };
+
   if (!demo) {
     try {
-      const snap = await firebase.getDoc(firebase.doc(firebase.db, "profiles", profile.uid));
-      if (snap.exists()) myProfileData = { ...snap.data() };
-    } catch (error) { console.warn("تعذر تحميل إعدادات الحساب", error); }
+      const snap = await firebase.getDoc(
+        firebase.doc(firebase.db, "profiles", profile.uid),
+      );
+
+      if (snap.exists()) {
+        myProfileData = { ...snap.data() };
+      }
+    } catch (error) {
+      console.warn("تعذر تحميل إعدادات الحساب", error);
+    }
   }
+
   await loadBlockedUsers();
+
   if (!demo && firebase?.auth.currentUser?.isAnonymous) {
     write("guestName:" + profile.uid, profile.name);
   }
+
   hideVerification();
   clearPasswords();
   authMessage();
@@ -818,9 +806,14 @@ function renderPeople() {
 
   const matches = people
     .filter(
-      (p) => me && p.uid !== me.uid && !p.hidden && !blockedIds.has(p.uid) && p.name.toLowerCase().includes(term),
+      (p) =>
+        me &&
+        p.uid !== me.uid &&
+        !p.hidden &&
+        !blockedIds.has(p.uid) &&
+        (p.name || "").toLowerCase().includes(term),
     )
-    .sort((a, b) => a.name.localeCompare(b.name, "ar"));
+    .sort((a, b) => (a.name || "").localeCompare(b.name || "", "ar"));
 
   if (!matches.length) {
     const empty = document.createElement("p");
@@ -847,7 +840,7 @@ function renderPeople() {
 
     avatar.className = "person-avatar";
 
-    avatar.textContent = Array.from(person.name)[0] || "؟";
+    avatar.textContent = Array.from(person.name || "؟")[0] || "؟";
 
     const info = document.createElement("span");
 
@@ -855,7 +848,7 @@ function renderPeople() {
 
     const name = document.createElement("b");
 
-    name.textContent = person.name;
+    name.textContent = person.name || "عضو";
 
     const small = document.createElement("small");
 
@@ -888,7 +881,12 @@ $("mobileBack").onclick = () => {
 
 function roomCollection(room) {
   return room.peer
-    ? firebase.collection(firebase.db, "privateChats", room.key, "messages")
+    ? firebase.collection(
+        firebase.db,
+        "privateChats",
+        room.key,
+        "messages",
+      )
     : firebase.collection(firebase.db, "messages");
 }
 
@@ -930,6 +928,12 @@ async function openRoom(peer = null) {
 
   unsubscribeMessages = null;
 
+  if (unsubscribeTotoPrivate) {
+    unsubscribeTotoPrivate();
+  }
+
+  unsubscribeTotoPrivate = null;
+
   closePanels();
   setError();
 
@@ -946,13 +950,16 @@ async function openRoom(peer = null) {
       };
 
   const room = currentRoom;
-  if (unsubscribeTotoPrivate) unsubscribeTotoPrivate();
-  unsubscribeTotoPrivate = null;
+
   publicRoomMessages = [];
   privateTotoMessages = [];
+
   $("totoControls").hidden = !!peer;
+
   $("blockUserButton").hidden = !peer;
-  $("blockUserButton").textContent = peer && blockedIds.has(peer.uid) ? "✓ فك الحظر" : "⊘ حظر العضو";
+
+  $("blockUserButton").textContent =
+    peer && blockedIds.has(peer.uid) ? "✓ فك الحظر" : "⊘ حظر العضو";
 
   $("roomTitle").textContent = room.title;
 
@@ -962,8 +969,9 @@ async function openRoom(peer = null) {
 
   $("roomAvatar").hidden = !peer;
   $("roomImage").hidden = true;
+
   if (peer) {
-    $("roomAvatar").textContent = Array.from(peer.name)[0] || "؟";
+    $("roomAvatar").textContent = Array.from(peer.name || "؟")[0] || "؟";
   }
 
   messageInput.value = "";
@@ -1038,17 +1046,29 @@ async function openRoom(peer = null) {
             }),
           }))
           .reverse();
+
         latestMessages = room.peer
           ? publicRoomMessages
-          : [...publicRoomMessages, ...privateTotoMessages].sort((a, b) => {
-              const at = a.createdAt?.toMillis?.() ?? new Date(a.createdAt || 0).getTime();
-              const bt = b.createdAt?.toMillis?.() ?? new Date(b.createdAt || 0).getTime();
-              return at - bt;
-            });
+          : [...publicRoomMessages, ...privateTotoMessages].sort(
+              (a, b) => {
+                const at =
+                  a.createdAt?.toMillis?.() ??
+                  new Date(a.createdAt || 0).getTime();
+
+                const bt =
+                  b.createdAt?.toMillis?.() ??
+                  new Date(b.createdAt || 0).getTime();
+
+                return at - bt;
+              },
+            );
 
         ready = !snapshot.metadata.fromCache;
 
-        setStatus(ready ? "متصل" : "في انتظار الاتصال", ready);
+        setStatus(
+          ready ? "متصل" : "في انتظار الاتصال",
+          ready,
+        );
 
         renderMessages();
         updateSend();
@@ -1069,24 +1089,54 @@ async function openRoom(peer = null) {
     // الردود الخاصة من توتو لا يستطيع قراءتها إلا صاحب الحساب.
     if (!peer) {
       const privateTotoQuery = firebase.query(
-        firebase.collection(firebase.db, "totoPrivateReplies", me.uid, "messages"),
+        firebase.collection(
+          firebase.db,
+          "totoPrivateReplies",
+          me.uid,
+          "messages",
+        ),
         firebase.orderBy("createdAt", "desc"),
         firebase.limit(50),
       );
-      unsubscribeTotoPrivate = firebase.onSnapshot(privateTotoQuery, (snapshot) => {
-        if (generation !== roomGeneration || currentRoom.peer) return;
-        privateTotoMessages = snapshot.docs.map((d) => ({
-          id: "toto-private-" + d.id,
-          ...d.data({ serverTimestamps: "estimate" }),
-          isTotoPrivate: true,
-        })).reverse();
-        latestMessages = [...publicRoomMessages, ...privateTotoMessages].sort((a, b) => {
-          const at = a.createdAt?.toMillis?.() ?? new Date(a.createdAt || 0).getTime();
-          const bt = b.createdAt?.toMillis?.() ?? new Date(b.createdAt || 0).getTime();
-          return at - bt;
-        });
-        renderMessages();
-      }, (error) => console.warn("Toto private replies listener:", error));
+
+      unsubscribeTotoPrivate = firebase.onSnapshot(
+        privateTotoQuery,
+        (snapshot) => {
+          if (generation !== roomGeneration || currentRoom.peer) {
+            return;
+          }
+
+          privateTotoMessages = snapshot.docs
+            .map((d) => ({
+              id: "toto-private-" + d.id,
+              ...d.data({
+                serverTimestamps: "estimate",
+              }),
+              isTotoPrivate: true,
+            }))
+            .reverse();
+
+          latestMessages = [
+            ...publicRoomMessages,
+            ...privateTotoMessages,
+          ].sort((a, b) => {
+            const at =
+              a.createdAt?.toMillis?.() ??
+              new Date(a.createdAt || 0).getTime();
+
+            const bt =
+              b.createdAt?.toMillis?.() ??
+              new Date(b.createdAt || 0).getTime();
+
+            return at - bt;
+          });
+
+          renderMessages();
+        },
+        (error) => {
+          console.warn("Toto private replies listener:", error);
+        },
+      );
     }
   } catch (error) {
     if (generation !== roomGeneration) return;
@@ -1104,6 +1154,7 @@ async function openRoom(peer = null) {
 // ===============================
 // رسالة فارغة
 // ===============================
+
 function showEmpty(label) {
   messages.replaceChildren();
 
@@ -1122,7 +1173,11 @@ function showEmpty(label) {
 // ===============================
 
 function renderMessages() {
-  latestMessages = latestMessages.filter((item) => !blockedIds.has(item.uid));
+  // لا نغير latestMessages نفسها عند إخفاء رسائل المحظورين.
+  const visibleMessages = latestMessages.filter(
+    (item) => !blockedIds.has(item.uid),
+  );
+
   const nearBottom =
     messages.scrollHeight - messages.scrollTop - messages.clientHeight < 90;
 
@@ -1130,18 +1185,20 @@ function renderMessages() {
 
   messages.replaceChildren();
 
-  if (!latestMessages.length) {
+  if (!visibleMessages.length) {
     showEmpty("مفيش رسائل لسه. ابدأ الكلام بإيموجي أو رسالة!");
-
     return;
   }
 
-  for (const item of latestMessages) {
+  for (const item of visibleMessages) {
     const mine = item.uid === me.uid;
 
     const card = document.createElement("article");
 
-    card.className = "message" + (mine ? " mine" : "") + (item.uid === "toto" ? " toto-message" : "");
+    card.className =
+      "message" +
+      (mine ? " mine" : "") +
+      (item.uid === "toto" ? " toto-message" : "");
 
     // بيانات المرسل والوقت
     const meta = document.createElement("div");
@@ -1152,7 +1209,8 @@ function renderMessages() {
 
     sender.type = "button";
 
-    sender.textContent = (item.name || "عضو") + (mine ? " (أنت)" : "");
+    sender.textContent =
+      (item.name || "عضو") + (mine ? " (أنت)" : "");
 
     if (!mine && profileFor(item.uid)) {
       sender.title = "فتح محادثة خاصة";
@@ -1165,7 +1223,8 @@ function renderMessages() {
     const time = document.createElement("time");
 
     const date =
-      item.createdAt?.toDate?.() || new Date(item.createdAt || Date.now());
+      item.createdAt?.toDate?.() ||
+      new Date(item.createdAt || Date.now());
 
     time.textContent = Number.isNaN(+date)
       ? ""
@@ -1181,7 +1240,7 @@ function renderMessages() {
 
     bubble.className = "bubble";
     bubble.dir = "auto";
-    bubble.textContent = item.text;
+    bubble.textContent = item.text || "";
 
     // أزرار الرسالة
     const actions = document.createElement("div");
@@ -1201,7 +1260,6 @@ function renderMessages() {
 
     pickerButton.onclick = () => {
       openReaction = openReaction === item.id ? null : item.id;
-
       renderMessages();
     };
 
@@ -1243,7 +1301,8 @@ function renderMessages() {
       counter.type = "button";
 
       counter.className =
-        "reaction-counter" + (votes[me.uid] === emoji ? " selected" : "");
+        "reaction-counter" +
+        (votes[me.uid] === emoji ? " selected" : "");
 
       counter.textContent = emoji + " " + count;
 
@@ -1264,7 +1323,7 @@ function renderMessages() {
     }
 
     // قائمة الإيموجي
-    if (openReaction === item.id) {
+    if (openReaction === item.id && !item.isTotoPrivate) {
       const picker = document.createElement("div");
 
       picker.className = "reactions-pop";
@@ -1286,7 +1345,9 @@ function renderMessages() {
     messages.append(card);
   }
 
-  messages.scrollTop = nearBottom ? messages.scrollHeight : previousScroll;
+  messages.scrollTop = nearBottom
+    ? messages.scrollHeight
+    : previousScroll;
 }
 
 // ===============================
@@ -1296,14 +1357,14 @@ function renderMessages() {
 async function deleteMessage(item) {
   if (!me || !item || deletingMessage) return;
 
-  // حماية إضافية في الواجهة
   if (item.uid !== me.uid) {
     setError("مينفعش تحذف رسالة شخص تاني.");
     return;
   }
 
   const confirmed = confirm(
-    "هل أنت متأكد إنك عايز تحذف الرسالة دي؟\n\n" + "لن تظهر الرسالة بعد حذفها.",
+    "هل أنت متأكد إنك عايز تحذف الرسالة دي؟\n\n" +
+      "لن تظهر الرسالة بعد حذفها.",
   );
 
   if (!confirmed) return;
@@ -1322,7 +1383,9 @@ async function deleteMessage(item) {
     if (demo) {
       const list = demoMessages(room);
 
-      const updated = list.filter((message) => message.id !== item.id);
+      const updated = list.filter(
+        (message) => message.id !== item.id,
+      );
 
       write("messages:" + room.key, updated);
 
@@ -1334,8 +1397,6 @@ async function deleteMessage(item) {
         setError("تم حذف رسالتك بنجاح.");
       }
     } else {
-      // حذف الرسالة من Firebase
-      // قواعد Firestore تسمح لصاحب الرسالة فقط.
       const path = firebase.doc(roomCollection(room), item.id);
 
       await firebase.deleteDoc(path);
@@ -1362,38 +1423,74 @@ async function deleteMessage(item) {
 }
 
 // ===============================
-// إرسال الرسائل
+// توتو — المساعد الذكي
 // ===============================
 
 messageInput.oninput = updateSend;
 
+function isTotoCall(text) {
+  return /^\s*يا\s+توتو(?:[\s،,:!؟]|$)/i.test(text);
+}
+
 async function askTotoIfCalled(userText) {
   // توتو لا يعمل إلا في العام وعند مناداته صراحة.
-  if (!me || currentRoom.peer || !/^\s*يا\s+توتو(?:[\s،,:!؟]|$)/i.test(userText)) return;
-  if (demo) {
-    setError("توتو يحتاج الاتصال بقاعدة Firebase وتشغيل Worker أولاً.");
+  if (!me || currentRoom.peer || !isTotoCall(userText)) {
     return;
   }
+
+  if (demo) {
+    setError(
+      "توتو يحتاج الاتصال بقاعدة Firebase وتشغيل Worker أولاً.",
+    );
+    return;
+  }
+
   const user = firebase?.auth?.currentUser;
-  if (!user) return;
-  const visibility = $("totoReplyVisibility").value === "private" ? "private" : "public";
+
+  if (!user) {
+    setError("لازم تكون مسجل الدخول علشان تستخدم توتو.");
+    return;
+  }
+
+  const visibility =
+    $("totoReplyVisibility").value === "private"
+      ? "private"
+      : "public";
+
   try {
     const idToken = await firebase.getIdToken(user);
+
     const response = await fetch(TOTO_WORKER_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + idToken,
       },
-      body: JSON.stringify({ message: userText.slice(0, 500), visibility }),
+      body: JSON.stringify({
+        message: userText.slice(0, 500),
+        visibility,
+      }),
     });
+
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.error || "تعذر الحصول على رد توتو.");
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || "تعذر الحصول على رد توتو.",
+      );
+    }
   } catch (error) {
     console.error("Toto request failed:", error);
-    setError(error.message || "تعذر الاتصال بتوتو. راجع إعدادات Worker.");
+
+    setError(
+      error.message || "تعذر الاتصال بتوتو. راجع إعدادات Worker.",
+    );
   }
 }
+
+// ===============================
+// إرسال الرسائل
+// ===============================
 
 $("messageForm").onsubmit = async (event) => {
   event.preventDefault();
@@ -1443,7 +1540,6 @@ $("messageForm").onsubmit = async (event) => {
 
       if (generation === roomGeneration) {
         latestMessages = list.slice(-100);
-
         renderMessages();
       }
     } else {
@@ -1451,8 +1547,10 @@ $("messageForm").onsubmit = async (event) => {
         ...data,
         createdAt: firebase.serverTimestamp(),
       });
-      if (!room.peer) {
-        // لا ننتظر رد توتو حتى لا يتوقف إرسال الرسالة العادية.
+
+      if (!room.peer && isTotoCall(text)) {
+        // نرسل طلب توتو بعد حفظ رسالة المستخدم في الغرفة العامة.
+        // لا ننتظر الرد حتى لا يتوقف إرسال الرسائل العادية.
         askTotoIfCalled(text);
       }
     }
@@ -1482,7 +1580,14 @@ $("messageForm").onsubmit = async (event) => {
 // ===============================
 
 async function reactTo(item, emoji) {
-  if (!me || !ready || reactionBusy) return;
+  if (
+    !me ||
+    !ready ||
+    reactionBusy ||
+    item.isTotoPrivate
+  ) {
+    return;
+  }
 
   const room = currentRoom;
   const generation = roomGeneration;
@@ -1514,7 +1619,6 @@ async function reactTo(item, emoji) {
 
       if (generation === roomGeneration) {
         latestMessages = list.slice(-100);
-
         renderMessages();
       }
     } else {
@@ -1523,7 +1627,9 @@ async function reactTo(item, emoji) {
       await firebase.updateDoc(
         path,
         new firebase.FieldPath("reactions", uid),
-        item.reactions?.[uid] === emoji ? firebase.deleteField() : emoji,
+        item.reactions?.[uid] === emoji
+          ? firebase.deleteField()
+          : emoji,
       );
 
       if (generation === roomGeneration) {
@@ -1552,7 +1658,8 @@ for (const emoji of emojis) {
   button.textContent = emoji;
 
   button.onclick = () => {
-    const start = messageInput.selectionStart ?? messageInput.value.length;
+    const start =
+      messageInput.selectionStart ?? messageInput.value.length;
 
     const end = messageInput.selectionEnd ?? start;
 
@@ -1567,7 +1674,10 @@ for (const emoji of emojis) {
 
     messageInput.focus();
 
-    messageInput.setSelectionRange(start + emoji.length, start + emoji.length);
+    messageInput.setSelectionRange(
+      start + emoji.length,
+      start + emoji.length,
+    );
 
     updateSend();
   };
@@ -1603,7 +1713,9 @@ function applyTheme() {
 
   const selected = read(themeKey(), "midnight");
 
-  messages.dataset.theme = themes.some((t) => t[0] === selected)
+  messages.dataset.theme = themes.some(
+    (t) => t[0] === selected,
+  )
     ? selected
     : "midnight";
 
@@ -1615,9 +1727,13 @@ function applyTheme() {
     button.type = "button";
 
     button.className =
-      "theme-option" + (key === messages.dataset.theme ? " selected" : "");
+      "theme-option" +
+      (key === messages.dataset.theme ? " selected" : "");
 
-    button.setAttribute("aria-pressed", String(key === messages.dataset.theme));
+    button.setAttribute(
+      "aria-pressed",
+      String(key === messages.dataset.theme),
+    );
 
     const swatch = document.createElement("div");
 
@@ -1641,138 +1757,335 @@ function applyTheme() {
 // ===============================
 // إعدادات الحساب والبلوك
 // ===============================
+
 async function loadBlockedUsers() {
   blockedIds = new Set();
+
   if (!me) return;
+
   if (demo) {
     blockedIds = new Set(read("blocked:" + me.uid, []));
     return;
   }
+
   try {
-    const snap = await firebase.getDocs(firebase.collection(firebase.db, "profiles", me.uid, "blocked"));
-    blockedIds = new Set(snap.docs.map((item) => item.id));
-  } catch (error) { console.warn("تعذر تحميل المحظورين", error); }
+    // مهم: نضيف limit حتى يتوافق الاستعلام مع قواعد Firestore.
+    const blockedQuery = firebase.query(
+      firebase.collection(
+        firebase.db,
+        "profiles",
+        me.uid,
+        "blocked",
+      ),
+      firebase.limit(100),
+    );
+
+    const snap = await firebase.getDocs(blockedQuery);
+
+    blockedIds = new Set(
+      snap.docs.map((item) => item.id),
+    );
+  } catch (error) {
+    console.warn("تعذر تحميل المحظورين", error);
+  }
 }
 
 function settingsMessage(message = "", error = false) {
   const node = $("settingsMessage");
+
   node.textContent = message;
+
   node.classList.toggle("error", error);
 }
 
 function nameChangeAvailableAt() {
   const value = myProfileData.nameChangedAt;
+
   if (!value) return 0;
-  if (typeof value.toMillis === "function") return value.toMillis() + 30 * 86400000;
+
+  if (typeof value.toMillis === "function") {
+    return value.toMillis() + 30 * 86400000;
+  }
+
   const date = new Date(value).getTime();
-  return Number.isFinite(date) ? date + 30 * 86400000 : 0;
+
+  return Number.isFinite(date)
+    ? date + 30 * 86400000
+    : 0;
 }
 
 function refreshNameChangeHint() {
   const until = nameChangeAvailableAt();
+
   const remaining = until - Date.now();
+
   const button = $("saveNameButton");
+
   if (remaining > 0) {
     const days = Math.ceil(remaining / 86400000);
-    $("nameChangeHint").textContent = `يمكنك تغيير الاسم مرة أخرى بعد ${days} يوم تقريبًا.`;
+
+    $("nameChangeHint").textContent =
+      `يمكنك تغيير الاسم مرة أخرى بعد ${days} يوم تقريبًا.`;
+
     button.disabled = true;
   } else {
-    $("nameChangeHint").textContent = "يمكنك تغيير الاسم الآن. بعد الحفظ لن تستطيع تغييره لمدة 30 يومًا.";
+    $("nameChangeHint").textContent =
+      "يمكنك تغيير الاسم الآن. بعد الحفظ لن تستطيع تغييره لمدة 30 يومًا.";
+
     button.disabled = false;
   }
 }
 
 async function renderBlockedUsers() {
   const list = $("blockedUsersList");
+
   list.replaceChildren();
-  if (!blockedIds.size) { list.textContent = "لا يوجد أعضاء في قائمة الحظر."; return; }
+
+  if (!blockedIds.size) {
+    list.textContent = "لا يوجد أعضاء في قائمة الحظر.";
+    return;
+  }
+
   for (const uid of blockedIds) {
-    const row = document.createElement("div"); row.className = "blocked-user-row";
+    const row = document.createElement("div");
+
+    row.className = "blocked-user-row";
+
     const label = document.createElement("span");
+
     const person = people.find((item) => item.uid === uid);
+
     label.textContent = person?.name || "عضو محظور";
-    const button = document.createElement("button"); button.type = "button"; button.textContent = "فك الحظر";
-    button.onclick = async () => { await setBlocked(uid, false); await renderBlockedUsers(); };
-    row.append(label, button); list.append(row);
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = "فك الحظر";
+
+    button.onclick = async () => {
+      await setBlocked(uid, false);
+      await renderBlockedUsers();
+    };
+
+    row.append(label, button);
+
+    list.append(row);
   }
 }
 
 async function setBlocked(uid, blocked) {
   if (!me || !uid || uid === me.uid) return;
+
   try {
     if (demo) {
-      const values = new Set(read("blocked:" + me.uid, []));
+      const values = new Set(
+        read("blocked:" + me.uid, []),
+      );
+
       blocked ? values.add(uid) : values.delete(uid);
+
       write("blocked:" + me.uid, [...values]);
     } else {
-      const ref = firebase.doc(firebase.db, "profiles", me.uid, "blocked", uid);
-      if (blocked) await firebase.setDoc(ref, { createdAt: firebase.serverTimestamp() });
-      else await firebase.deleteDoc(ref);
+      const ref = firebase.doc(
+        firebase.db,
+        "profiles",
+        me.uid,
+        "blocked",
+        uid,
+      );
+
+      if (blocked) {
+        await firebase.setDoc(ref, {
+          createdAt: firebase.serverTimestamp(),
+        });
+      } else {
+        await firebase.deleteDoc(ref);
+      }
     }
-    blocked ? blockedIds.add(uid) : blockedIds.delete(uid);
+
+    blocked
+      ? blockedIds.add(uid)
+      : blockedIds.delete(uid);
+
     renderPeople();
     renderMessages();
+
     if (currentRoom.peer?.uid === uid) {
-      $("blockUserButton").textContent = blocked ? "✓ فك الحظر" : "⊘ حظر العضو";
+      $("blockUserButton").textContent = blocked
+        ? "✓ فك الحظر"
+        : "⊘ حظر العضو";
     }
-    settingsMessage(blocked ? "تم حظر العضو." : "تم فك الحظر.");
-  } catch (error) { settingsMessage("تعذر تنفيذ العملية: " + explain(error), true); }
+
+    settingsMessage(
+      blocked ? "تم حظر العضو." : "تم فك الحظر.",
+    );
+  } catch (error) {
+    settingsMessage(
+      "تعذر تنفيذ العملية: " + explain(error),
+      true,
+    );
+  }
 }
 
 $("settingsButton").onclick = async () => {
   if (!me) return;
+
   $("settingsName").value = me.name;
-  $("hideProfileToggle").checked = myProfileData.hidden === true;
+
+  $("hideProfileToggle").checked =
+    myProfileData.hidden === true;
+
   settingsMessage();
+
   refreshNameChangeHint();
+
   $("settingsOverlay").hidden = false;
+
   await renderBlockedUsers();
 };
-$("closeSettings").onclick = () => { $("settingsOverlay").hidden = true; };
+
+$("closeSettings").onclick = () => {
+  $("settingsOverlay").hidden = true;
+};
+
 $("settingsOverlay").addEventListener("click", (event) => {
-  if (event.target === $("settingsOverlay")) $("settingsOverlay").hidden = true;
+  if (event.target === $("settingsOverlay")) {
+    $("settingsOverlay").hidden = true;
+  }
 });
 
 $("saveNameButton").onclick = async () => {
   if (!me) return;
+
   const name = $("settingsName").value.trim();
-  if (name.length < 1 || name.length > 40) { settingsMessage("الاسم لازم يكون من 1 إلى 40 حرفًا.", true); return; }
-  if (name === me.name) { settingsMessage("الاسم لم يتغير."); return; }
-  if (Date.now() < nameChangeAvailableAt()) { refreshNameChangeHint(); return; }
-  const button = $("saveNameButton"); button.disabled = true;
+
+  if (name.length < 1 || name.length > 40) {
+    settingsMessage(
+      "الاسم لازم يكون من 1 إلى 40 حرفًا.",
+      true,
+    );
+    return;
+  }
+
+  if (name === me.name) {
+    settingsMessage("الاسم لم يتغير.");
+    return;
+  }
+
+  if (Date.now() < nameChangeAvailableAt()) {
+    refreshNameChangeHint();
+    return;
+  }
+
+  const button = $("saveNameButton");
+
+  button.disabled = true;
+
   try {
     if (demo) {
-      const directory = read("people", {}); directory[me.uid] = { ...me, name }; write("people", directory);
+      const directory = read("people", {});
+
+      directory[me.uid] = {
+        ...me,
+        name,
+      };
+
+      write("people", directory);
+
       myProfileData.nameChangedAt = Date.now();
     } else {
-      await firebase.updateDoc(firebase.doc(firebase.db, "profiles", me.uid), { name, nameChangedAt: firebase.serverTimestamp() });
-      myProfileData.nameChangedAt = { toMillis: () => Date.now() };
+      await firebase.updateDoc(
+        firebase.doc(firebase.db, "profiles", me.uid),
+        {
+          name,
+          nameChangedAt: firebase.serverTimestamp(),
+        },
+      );
+
+      myProfileData.nameChangedAt = {
+        toMillis: () => Date.now(),
+      };
     }
-    me = { ...me, name }; myProfileData.name = name;
-    $("myName").textContent = name; $("myAvatar").textContent = Array.from(name)[0] || "ل";
-    if (!demo) { /* profile snapshot will refresh other members */ }
-    settingsMessage("تم تغيير الاسم بنجاح."); refreshNameChangeHint();
-  } catch (error) { settingsMessage("تعذر تغيير الاسم: " + explain(error), true); button.disabled = false; }
+
+    me = {
+      ...me,
+      name,
+    };
+
+    myProfileData.name = name;
+
+    $("myName").textContent = name;
+
+    $("myAvatar").textContent =
+      Array.from(name)[0] || "ل";
+
+    settingsMessage("تم تغيير الاسم بنجاح.");
+
+    refreshNameChangeHint();
+
+    renderPeople();
+  } catch (error) {
+    settingsMessage(
+      "تعذر تغيير الاسم: " + explain(error),
+      true,
+    );
+
+    button.disabled = false;
+  }
 };
 
 $("hideProfileToggle").onchange = async (event) => {
   if (!me) return;
+
   const hidden = event.target.checked;
+
   try {
     if (demo) {
-      const directory = read("people", {}); directory[me.uid] = { ...me, hidden }; write("people", directory);
+      const directory = read("people", {});
+
+      directory[me.uid] = {
+        ...me,
+        hidden,
+      };
+
+      write("people", directory);
     } else {
-      await firebase.updateDoc(firebase.doc(firebase.db, "profiles", me.uid), { hidden });
+      await firebase.updateDoc(
+        firebase.doc(firebase.db, "profiles", me.uid),
+        {
+          hidden,
+        },
+      );
     }
+
     myProfileData.hidden = hidden;
-    settingsMessage(hidden ? "تم إخفاء حسابك من قائمة الأعضاء." : "حسابك ظاهر الآن في قائمة الأعضاء.");
-  } catch (error) { event.target.checked = !hidden; settingsMessage("تعذر حفظ إعداد الظهور: " + explain(error), true); }
+
+    settingsMessage(
+      hidden
+        ? "تم إخفاء حسابك من قائمة الأعضاء."
+        : "حسابك ظاهر الآن في قائمة الأعضاء.",
+    );
+
+    renderPeople();
+  } catch (error) {
+    event.target.checked = !hidden;
+
+    settingsMessage(
+      "تعذر حفظ إعداد الظهور: " + explain(error),
+      true,
+    );
+  }
 };
 
 $("blockUserButton").onclick = async () => {
   const peer = currentRoom.peer;
+
   if (!peer) return;
-  await setBlocked(peer.uid, !blockedIds.has(peer.uid));
+
+  await setBlocked(
+    peer.uid,
+    !blockedIds.has(peer.uid),
+  );
 };
 
 $("themeButton").onclick = () => {
@@ -1796,7 +2109,11 @@ $("logout").onclick = async () => {
   if (unsubscribeMessages) {
     unsubscribeMessages();
   }
-  if (unsubscribeTotoPrivate) unsubscribeTotoPrivate();
+
+  if (unsubscribeTotoPrivate) {
+    unsubscribeTotoPrivate();
+  }
+
   unsubscribeTotoPrivate = null;
 
   if (unsubscribePeople) {
@@ -1810,6 +2127,10 @@ $("logout").onclick = async () => {
   ready = false;
 
   latestMessages = [];
+  publicRoomMessages = [];
+  privateTotoMessages = [];
+
+  blockedIds = new Set();
 
   messages.replaceChildren();
 
@@ -1854,7 +2175,9 @@ window.addEventListener("storage", (event) => {
     renderPeople();
   }
 
-  if (event.key === appKey + "messages:" + currentRoom.key) {
+  if (
+    event.key === appKey + "messages:" + currentRoom.key
+  ) {
     latestMessages = demoMessages(currentRoom).slice(-100);
 
     renderMessages();
@@ -1884,9 +2207,13 @@ if (!demo) {
       setStatus("جاهز للدخول");
 
       const user = firebase.auth.currentUser;
+
       if (user) {
         if (user.isAnonymous) {
-          const savedName = read("guestName:" + user.uid, "");
+          const savedName = read(
+            "guestName:" + user.uid,
+            "",
+          );
 
           if (savedName) {
             await enter({
