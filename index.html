@@ -796,6 +796,15 @@
       <!-- كتابة الرسائل -->
       <div class="compose-area">
 
+        <div id="stickerPanel" class="emoji-panel sticker-panel" hidden>
+          <div class="panel-title">
+            <b>ملصقات لَمّة</b>
+            <button class="close-button" type="button" id="closeStickers" aria-label="إغلاق">×</button>
+          </div>
+          <p class="sticker-hint">اختار ملصق وهيتبعت في المحادثة فورًا 💜</p>
+          <div id="stickerGrid" class="sticker-grid"></div>
+        </div>
+
         <div id="emojiPanel"
              class="emoji-panel"
              hidden>
@@ -823,6 +832,9 @@
 
         <form id="messageForm"
               class="composer">
+
+          <button id="stickerButton" class="icon-button sticker-button" type="button"
+                  aria-label="الملصقات" aria-expanded="false" title="ملصقات">🎭</button>
 
           <button id="emojiButton"
                   class="icon-button emoji-button"
