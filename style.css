@@ -36,3 +36,40 @@ small,.muted{color:var(--muted)}
 .header-right{flex-wrap:wrap;justify-content:flex-end}
 .header-tag,.status,.hero-badge{border:1px solid var(--line);border-radius:50px;background:#a66bff12;padding:7px 14px;font-size:13px}
 .header-tag-dot,.room-online-dot,.sidebar-footer-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5ef2b5;box-shadow:0 0 12px #5ef2b5;animation:twinkle 2s infinite alternate}
+    min-height: 40px;
+    flex-shrink: 0;
+  }
+  .chat-header-image-wrap { flex-shrink: 0; }
+  .chat-header-actions { flex-shrink: 0; }
+}
+/* Notification badge styling: requires a badge element and JS to update it. */
+.unread-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e44876;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+.unread-badge[hidden] { display: none !important; }
+
+
+/* LAMMA: mobile navigation fix — keep the sidebar reachable */
+@media (max-width: 600px) {
+  #chat:not([hidden]) { display: flex !important; flex-direction: column; }
+  #chat:not(.show-conversation) #sidebar { display: flex !important; }
+  #chat:not(.show-conversation) #conversation { display: none !important; }
+  #chat.show-conversation #sidebar { display: none !important; }
+  #chat.show-conversation #conversation:not([hidden]) { display: flex !important; flex-direction: column; }
+  #mobileBack { display: inline-flex !important; align-items: center; justify-content: center;
+    flex-shrink: 0; min-width: 42px; min-height: 42px; color: #ffda91;
+    background: #39234e; border: 1px solid #c38aff; border-radius: 12px;
+    font-size: 23px; cursor: pointer; }
+  #sidebar .side-content { overflow-y: auto; min-height: 0; }
+}
