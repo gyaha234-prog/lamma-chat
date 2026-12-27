@@ -91,6 +91,8 @@ const themes = [
 
 let me = null;
 let people = [];
+let blockedIds = new Set();
+let myProfileData = {};
 
 let currentRoom = {
   key: "public",
@@ -720,10 +722,18 @@ async function enter(profile) {
   } else {
     await firebase.setDoc(firebase.doc(firebase.db, "profiles", profile.uid), {
       name: profile.name,
-    });
+    }, { merge: true });
   }
 
   me = profile;
+  myProfileData = { name: profile.name };
+  if (!demo) {
+    try {
+      const snap = await firebase.getDoc(firebase.doc(firebase.db, "profiles", profile.uid));
+      if (snap.exists()) myProfileData = { ...snap.data() };
+    } catch (error) { console.warn("تعذر تحميل إعدادات الحساب", error); }
+  }
+  await loadBlockedUsers();
   if (!demo && firebase?.auth.currentUser?.isAnonymous) {
     write("guestName:" + profile.uid, profile.name);
   }
@@ -777,6 +787,7 @@ function watchPeople() {
       people = snap.docs.map((d) => ({
         uid: d.id,
         name: d.data().name,
+        hidden: d.data().hidden === true,
       }));
 
       renderPeople();
@@ -801,7 +812,7 @@ function renderPeople() {
 
   const matches = people
     .filter(
-      (p) => me && p.uid !== me.uid && p.name.toLowerCase().includes(term),
+      (p) => me && p.uid !== me.uid && !p.hidden && !blockedIds.has(p.uid) && p.name.toLowerCase().includes(term),
     )
     .sort((a, b) => a.name.localeCompare(b.name, "ar"));
 
@@ -929,6 +940,8 @@ async function openRoom(peer = null) {
       };
 
   const room = currentRoom;
+  $("blockUserButton").hidden = !peer;
+  $("blockUserButton").textContent = peer && blockedIds.has(peer.uid) ? "✓ فك الحظر" : "⊘ حظر العضو";
 
   $("roomTitle").textContent = room.title;
 
@@ -1068,6 +1081,7 @@ function showEmpty(label) {
 // ===============================
 
 function renderMessages() {
+  latestMessages = latestMessages.filter((item) => !blockedIds.has(item.uid));
   const nearBottom =
     messages.scrollHeight - messages.scrollTop - messages.clientHeight < 90;
 
@@ -1546,6 +1560,143 @@ function applyTheme() {
     $("themeOptions").append(button);
   }
 }
+
+// ===============================
+// إعدادات الحساب والبلوك
+// ===============================
+async function loadBlockedUsers() {
+  blockedIds = new Set();
+  if (!me) return;
+  if (demo) {
+    blockedIds = new Set(read("blocked:" + me.uid, []));
+    return;
+  }
+  try {
+    const snap = await firebase.getDocs(firebase.collection(firebase.db, "profiles", me.uid, "blocked"));
+    blockedIds = new Set(snap.docs.map((item) => item.id));
+  } catch (error) { console.warn("تعذر تحميل المحظورين", error); }
+}
+
+function settingsMessage(message = "", error = false) {
+  const node = $("settingsMessage");
+  node.textContent = message;
+  node.classList.toggle("error", error);
+}
+
+function nameChangeAvailableAt() {
+  const value = myProfileData.nameChangedAt;
+  if (!value) return 0;
+  if (typeof value.toMillis === "function") return value.toMillis() + 30 * 86400000;
+  const date = new Date(value).getTime();
+  return Number.isFinite(date) ? date + 30 * 86400000 : 0;
+}
+
+function refreshNameChangeHint() {
+  const until = nameChangeAvailableAt();
+  const remaining = until - Date.now();
+  const button = $("saveNameButton");
+  if (remaining > 0) {
+    const days = Math.ceil(remaining / 86400000);
+    $("nameChangeHint").textContent = `يمكنك تغيير الاسم مرة أخرى بعد ${days} يوم تقريبًا.`;
+    button.disabled = true;
+  } else {
+    $("nameChangeHint").textContent = "يمكنك تغيير الاسم الآن. بعد الحفظ لن تستطيع تغييره لمدة 30 يومًا.";
+    button.disabled = false;
+  }
+}
+
+async function renderBlockedUsers() {
+  const list = $("blockedUsersList");
+  list.replaceChildren();
+  if (!blockedIds.size) { list.textContent = "لا يوجد أعضاء في قائمة الحظر."; return; }
+  for (const uid of blockedIds) {
+    const row = document.createElement("div"); row.className = "blocked-user-row";
+    const label = document.createElement("span");
+    const person = people.find((item) => item.uid === uid);
+    label.textContent = person?.name || "عضو محظور";
+    const button = document.createElement("button"); button.type = "button"; button.textContent = "فك الحظر";
+    button.onclick = async () => { await setBlocked(uid, false); await renderBlockedUsers(); };
+    row.append(label, button); list.append(row);
+  }
+}
+
+async function setBlocked(uid, blocked) {
+  if (!me || !uid || uid === me.uid) return;
+  try {
+    if (demo) {
+      const values = new Set(read("blocked:" + me.uid, []));
+      blocked ? values.add(uid) : values.delete(uid);
+      write("blocked:" + me.uid, [...values]);
+    } else {
+      const ref = firebase.doc(firebase.db, "profiles", me.uid, "blocked", uid);
+      if (blocked) await firebase.setDoc(ref, { createdAt: firebase.serverTimestamp() });
+      else await firebase.deleteDoc(ref);
+    }
+    blocked ? blockedIds.add(uid) : blockedIds.delete(uid);
+    renderPeople();
+    renderMessages();
+    if (currentRoom.peer?.uid === uid) {
+      $("blockUserButton").textContent = blocked ? "✓ فك الحظر" : "⊘ حظر العضو";
+    }
+    settingsMessage(blocked ? "تم حظر العضو." : "تم فك الحظر.");
+  } catch (error) { settingsMessage("تعذر تنفيذ العملية: " + explain(error), true); }
+}
+
+$("settingsButton").onclick = async () => {
+  if (!me) return;
+  $("settingsName").value = me.name;
+  $("hideProfileToggle").checked = myProfileData.hidden === true;
+  settingsMessage();
+  refreshNameChangeHint();
+  $("settingsOverlay").hidden = false;
+  await renderBlockedUsers();
+};
+$("closeSettings").onclick = () => { $("settingsOverlay").hidden = true; };
+$("settingsOverlay").addEventListener("click", (event) => {
+  if (event.target === $("settingsOverlay")) $("settingsOverlay").hidden = true;
+});
+
+$("saveNameButton").onclick = async () => {
+  if (!me) return;
+  const name = $("settingsName").value.trim();
+  if (name.length < 1 || name.length > 40) { settingsMessage("الاسم لازم يكون من 1 إلى 40 حرفًا.", true); return; }
+  if (name === me.name) { settingsMessage("الاسم لم يتغير."); return; }
+  if (Date.now() < nameChangeAvailableAt()) { refreshNameChangeHint(); return; }
+  const button = $("saveNameButton"); button.disabled = true;
+  try {
+    if (demo) {
+      const directory = read("people", {}); directory[me.uid] = { ...me, name }; write("people", directory);
+      myProfileData.nameChangedAt = Date.now();
+    } else {
+      await firebase.updateDoc(firebase.doc(firebase.db, "profiles", me.uid), { name, nameChangedAt: firebase.serverTimestamp() });
+      myProfileData.nameChangedAt = { toMillis: () => Date.now() };
+    }
+    me = { ...me, name }; myProfileData.name = name;
+    $("myName").textContent = name; $("myAvatar").textContent = Array.from(name)[0] || "ل";
+    if (!demo) { /* profile snapshot will refresh other members */ }
+    settingsMessage("تم تغيير الاسم بنجاح."); refreshNameChangeHint();
+  } catch (error) { settingsMessage("تعذر تغيير الاسم: " + explain(error), true); button.disabled = false; }
+};
+
+$("hideProfileToggle").onchange = async (event) => {
+  if (!me) return;
+  const hidden = event.target.checked;
+  try {
+    if (demo) {
+      const directory = read("people", {}); directory[me.uid] = { ...me, hidden }; write("people", directory);
+    } else {
+      await firebase.updateDoc(firebase.doc(firebase.db, "profiles", me.uid), { hidden });
+    }
+    myProfileData.hidden = hidden;
+    settingsMessage(hidden ? "تم إخفاء حسابك من قائمة الأعضاء." : "حسابك ظاهر الآن في قائمة الأعضاء.");
+  } catch (error) { event.target.checked = !hidden; settingsMessage("تعذر حفظ إعداد الظهور: " + explain(error), true); }
+};
+
+$("blockUserButton").onclick = async () => {
+  const peer = currentRoom.peer;
+  if (!peer) return;
+  await setBlocked(peer.uid, !blockedIds.has(peer.uid));
+};
 
 $("themeButton").onclick = () => {
   $("themeMenu").hidden = !$("themeMenu").hidden;
