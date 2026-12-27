@@ -104,6 +104,12 @@ let latestMessages = [];
 
 let unsubscribeMessages = null;
 let unsubscribePeople = null;
+let unsubscribeTotoPrivate = null;
+let publicRoomMessages = [];
+let privateTotoMessages = [];
+
+// عنوان Cloudflare Worker الخاص بتوتو
+const TOTO_WORKER_URL = "https://lamma-toto.gyaha234.workers.dev/";
 
 let firebase = null;
 let roomGeneration = 0;
@@ -940,6 +946,11 @@ async function openRoom(peer = null) {
       };
 
   const room = currentRoom;
+  if (unsubscribeTotoPrivate) unsubscribeTotoPrivate();
+  unsubscribeTotoPrivate = null;
+  publicRoomMessages = [];
+  privateTotoMessages = [];
+  $("totoControls").hidden = !!peer;
   $("blockUserButton").hidden = !peer;
   $("blockUserButton").textContent = peer && blockedIds.has(peer.uid) ? "✓ فك الحظر" : "⊘ حظر العضو";
 
@@ -1019,7 +1030,7 @@ async function openRoom(peer = null) {
           return;
         }
 
-        latestMessages = snapshot.docs
+        publicRoomMessages = snapshot.docs
           .map((d) => ({
             id: d.id,
             ...d.data({
@@ -1027,6 +1038,13 @@ async function openRoom(peer = null) {
             }),
           }))
           .reverse();
+        latestMessages = room.peer
+          ? publicRoomMessages
+          : [...publicRoomMessages, ...privateTotoMessages].sort((a, b) => {
+              const at = a.createdAt?.toMillis?.() ?? new Date(a.createdAt || 0).getTime();
+              const bt = b.createdAt?.toMillis?.() ?? new Date(b.createdAt || 0).getTime();
+              return at - bt;
+            });
 
         ready = !snapshot.metadata.fromCache;
 
@@ -1047,6 +1065,29 @@ async function openRoom(peer = null) {
         setError(explain(error));
       },
     );
+
+    // الردود الخاصة من توتو لا يستطيع قراءتها إلا صاحب الحساب.
+    if (!peer) {
+      const privateTotoQuery = firebase.query(
+        firebase.collection(firebase.db, "totoPrivateReplies", me.uid, "messages"),
+        firebase.orderBy("createdAt", "desc"),
+        firebase.limit(50),
+      );
+      unsubscribeTotoPrivate = firebase.onSnapshot(privateTotoQuery, (snapshot) => {
+        if (generation !== roomGeneration || currentRoom.peer) return;
+        privateTotoMessages = snapshot.docs.map((d) => ({
+          id: "toto-private-" + d.id,
+          ...d.data({ serverTimestamps: "estimate" }),
+          isTotoPrivate: true,
+        })).reverse();
+        latestMessages = [...publicRoomMessages, ...privateTotoMessages].sort((a, b) => {
+          const at = a.createdAt?.toMillis?.() ?? new Date(a.createdAt || 0).getTime();
+          const bt = b.createdAt?.toMillis?.() ?? new Date(b.createdAt || 0).getTime();
+          return at - bt;
+        });
+        renderMessages();
+      }, (error) => console.warn("Toto private replies listener:", error));
+    }
   } catch (error) {
     if (generation !== roomGeneration) return;
 
@@ -1100,7 +1141,7 @@ function renderMessages() {
 
     const card = document.createElement("article");
 
-    card.className = "message" + (mine ? " mine" : "");
+    card.className = "message" + (mine ? " mine" : "") + (item.uid === "toto" ? " toto-message" : "");
 
     // بيانات المرسل والوقت
     const meta = document.createElement("div");
@@ -1216,7 +1257,11 @@ function renderMessages() {
       actions.append(counter);
     }
 
-    card.append(meta, bubble, actions);
+    if (item.isTotoPrivate) {
+      card.append(meta, bubble);
+    } else {
+      card.append(meta, bubble, actions);
+    }
 
     // قائمة الإيموجي
     if (openReaction === item.id) {
@@ -1322,6 +1367,34 @@ async function deleteMessage(item) {
 
 messageInput.oninput = updateSend;
 
+async function askTotoIfCalled(userText) {
+  // توتو لا يعمل إلا في العام وعند مناداته صراحة.
+  if (!me || currentRoom.peer || !/^\s*يا\s+توتو(?:[\s،,:!؟]|$)/i.test(userText)) return;
+  if (demo) {
+    setError("توتو يحتاج الاتصال بقاعدة Firebase وتشغيل Worker أولاً.");
+    return;
+  }
+  const user = firebase?.auth?.currentUser;
+  if (!user) return;
+  const visibility = $("totoReplyVisibility").value === "private" ? "private" : "public";
+  try {
+    const idToken = await firebase.getIdToken(user);
+    const response = await fetch(TOTO_WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + idToken,
+      },
+      body: JSON.stringify({ message: userText.slice(0, 500), visibility }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "تعذر الحصول على رد توتو.");
+  } catch (error) {
+    console.error("Toto request failed:", error);
+    setError(error.message || "تعذر الاتصال بتوتو. راجع إعدادات Worker.");
+  }
+}
+
 $("messageForm").onsubmit = async (event) => {
   event.preventDefault();
 
@@ -1378,6 +1451,10 @@ $("messageForm").onsubmit = async (event) => {
         ...data,
         createdAt: firebase.serverTimestamp(),
       });
+      if (!room.peer) {
+        // لا ننتظر رد توتو حتى لا يتوقف إرسال الرسالة العادية.
+        askTotoIfCalled(text);
+      }
     }
   } catch (error) {
     if (generation === roomGeneration && me) {
@@ -1719,6 +1796,8 @@ $("logout").onclick = async () => {
   if (unsubscribeMessages) {
     unsubscribeMessages();
   }
+  if (unsubscribeTotoPrivate) unsubscribeTotoPrivate();
+  unsubscribeTotoPrivate = null;
 
   if (unsubscribePeople) {
     unsubscribePeople();
