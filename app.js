@@ -935,7 +935,8 @@ async function openRoom(peer = null) {
     : "الرسائل مرئية لجميع الأعضاء";
 
   $("roomAvatar").hidden = !peer;
-  $("roomImage").hidden = true;
+  $("roomImage").hidden = !!peer;
+
   if (peer) {
     $("roomAvatar").textContent = Array.from(peer.name)[0] || "؟";
   }
@@ -1043,6 +1044,31 @@ async function openRoom(peer = null) {
     setStatus("تعذر الاتصال");
     setError(explain(error));
   }
+}
+
+// ===============================
+// رسالة فارغة
+// ===============================
+
+function showEmpty(label) {
+  messages.replaceChildren();
+
+  const empty = document.createElement("div");
+
+  empty.className = "empty";
+
+  const img = document.createElement("img");
+
+  img.src = "assets/lamma.jpg";
+  img.alt = "";
+
+  const p = document.createElement("p");
+
+  p.textContent = label;
+
+  empty.append(img, p);
+
+  messages.append(empty);
 }
 
 // ===============================
