@@ -297,6 +297,61 @@ async function setupFirebase() {
 }
 
 // ===============================
+// Google reCAPTCHA Enterprise
+// ===============================
+
+const RECAPTCHA_SITE_KEY = "6LcxKlIuAAAAANkdkf0UTyDvk7Mfrub-j-GwkoXX";
+const RECAPTCHA_WORKER_URL = "https://lamma-recaptcha.gyaha234.workers.dev/";
+
+async function verifyHuman(action) {
+  if (!["LOGIN", "REGISTER"].includes(action)) {
+    throw new Error("عملية تحقق غير صالحة.");
+  }
+
+  if (!window.grecaptcha?.enterprise) {
+    throw new Error("تعذر تحميل Google reCAPTCHA. حدّث الصفحة وحاول مرة أخرى.");
+  }
+
+  await new Promise((resolve) => {
+    window.grecaptcha.enterprise.ready(resolve);
+  });
+
+  const token = await window.grecaptcha.enterprise.execute(
+    RECAPTCHA_SITE_KEY,
+    { action },
+  );
+
+  if (!token) {
+    throw new Error("لم يتم إنشاء رمز التحقق. حاول مرة أخرى.");
+  }
+
+  const response = await fetch(RECAPTCHA_WORKER_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, action }),
+    credentials: "omit",
+  });
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("تعذر قراءة رد خدمة الحماية.");
+  }
+
+  if (!response.ok || result.success !== true) {
+    console.warn("reCAPTCHA verification rejected:", {
+      error: result.error,
+      reason: result.reason,
+      score: result.score,
+    });
+    throw new Error("تعذر التحقق من الحماية. حاول مرة أخرى بعد قليل.");
+  }
+
+  return result;
+}
+
+// ===============================
 // تسجيل الدخول
 // ===============================
 
@@ -447,6 +502,8 @@ $("loginForm").onsubmit = async (event) => {
   hideVerification();
 
   try {
+    await verifyHuman("LOGIN");
+
     if (demo) {
       const uid = demoIdentity(name);
 
@@ -488,6 +545,7 @@ $("googleButton").onclick = async () => {
   clearPasswords();
 
   try {
+    await verifyHuman("LOGIN");
     await setupFirebase();
 
     const provider = new firebase.GoogleAuthProvider();
@@ -572,6 +630,7 @@ $("emailForm").onsubmit = async (event) => {
   hideVerification();
 
   try {
+    await verifyHuman(signup ? "REGISTER" : "LOGIN");
     await setupFirebase();
 
     if (signup) {
