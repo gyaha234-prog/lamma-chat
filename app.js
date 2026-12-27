@@ -276,7 +276,7 @@ async function setupFirebase() {
   try {
     await firebase.setPersistence(
       firebase.auth,
-      firebase.browserSessionPersistence,
+      firebase.browserLocalPersistence,
     );
 
     await firebase.auth.authStateReady();
@@ -724,7 +724,9 @@ async function enter(profile) {
   }
 
   me = profile;
-
+  if (!demo && firebase?.auth.currentUser?.isAnonymous) {
+    write("guestName:" + profile.uid, profile.name);
+  }
   hideVerification();
   clearPasswords();
   authMessage();
@@ -935,8 +937,7 @@ async function openRoom(peer = null) {
     : "الرسائل مرئية لجميع الأعضاء";
 
   $("roomAvatar").hidden = !peer;
-  $("roomImage").hidden = !!peer;
-
+  $("roomImage").hidden = true;
   if (peer) {
     $("roomAvatar").textContent = Array.from(peer.name)[0] || "؟";
   }
@@ -1049,25 +1050,16 @@ async function openRoom(peer = null) {
 // ===============================
 // رسالة فارغة
 // ===============================
-
 function showEmpty(label) {
   messages.replaceChildren();
 
   const empty = document.createElement("div");
-
   empty.className = "empty";
 
-  const img = document.createElement("img");
-
-  img.src = "assets/lamma.jpg";
-  img.alt = "";
-
   const p = document.createElement("p");
-
   p.textContent = label;
 
-  empty.append(img, p);
-
+  empty.append(p);
   messages.append(empty);
 }
 
@@ -1662,9 +1654,19 @@ if (!demo) {
       setStatus("جاهز للدخول");
 
       const user = firebase.auth.currentUser;
+      if (user) {
+        if (user.isAnonymous) {
+          const savedName = read("guestName:" + user.uid, "");
 
-      if (user && !user.isAnonymous) {
-        await verifiedEntry(user);
+          if (savedName) {
+            await enter({
+              uid: user.uid,
+              name: savedName,
+            });
+          }
+        } else {
+          await verifiedEntry(user);
+        }
       }
     })
     .catch((error) => {
