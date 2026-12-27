@@ -126,6 +126,16 @@ input:focus{border-color:var(--purple);box-shadow:0 0 18px #9b5cff33;outline:non
 .message small,.message-bubble small,.bubble small,.msg small{color:#d4c2e6;font-size:11px}
 .compose-area{position:relative;padding:12px 16px 17px;border-top:1px solid var(--line);background:#171224}
 .composer{gap:9px}.composer input{flex:1;border-radius:18px;background:#0d0a17}.send-button{white-space:nowrap;padding:12px 18px}.emoji-button{font-size:21px;padding:8px 11px}
+
+/* اختيار خصوصية رد توتو */
+.toto-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:0 2px 9px;color:#d8c7eb;font-size:12px}
+.toto-controls label{margin:0;color:var(--gold);font-size:12px}
+.toto-controls select{max-width:190px;padding:7px 10px;border:1px solid #a86cff88;border-radius:10px;background:#171024;color:#fff;font:inherit}
+.toto-controls small{color:var(--muted)}
+.toto-controls[hidden]{display:none}
+.message.toto-message .bubble{border-color:#e5bd68;background:linear-gradient(135deg,#46331c,#29203a)}
+.message.toto-message .message-meta button{color:#ffd77b;font-weight:900}
+@media(max-width:600px){.toto-controls{gap:6px;padding-bottom:7px}.toto-controls select{max-width:155px}.toto-controls small{width:100%}}
 .emoji-panel{bottom:75px;right:15px;width:280px;max-width:calc(100% - 30px)}.panel-title{justify-content:space-between}.close-button{padding:2px 10px}
 .chat-error{padding:0 15px}
 *{scrollbar-width:thin;scrollbar-color:#8254b0 #151020}
