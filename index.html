@@ -1,33 +1,100 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="theme-color" content="#0b0d18">
-<meta name="description" content="لَمّة LAMMA - مكان يجمعنا. دردش مع أصحابك، تواصل، شارك اللحظات واصنع ذكريات جميلة.">
-<meta name="application-name" content="LAMMA">
-<meta name="author" content="LAMMA">
-<meta name="robots" content="index,follow">
+  <!-- أساسيات الصفحة -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>لَمّة | LAMMA - مكان يجمعنا</title>
+  <meta name="theme-color" content="#0b0d18">
+  <meta name="color-scheme" content="dark">
 
-<link rel="icon" href="assets/lamma.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- SEO -->
+  <title>لَمّة LAMMA | دردشة عربية وتواصل مع الأصدقاء</title>
 
-<link rel="stylesheet" href="style.css">
+  <meta name="description"
+        content="لَمّة LAMMA مجتمع عربي يجمع الأصدقاء في مكان واحد. دردشة عامة ومحادثات خاصة، رسائل وإيموجي وتجربة تواصل اجتماعي عربية سهلة على الهاتف والكمبيوتر.">
 
-<script src="firebase-config.js" defer></script>
-<script src="app.js" defer></script>
+  <meta name="author" content="LAMMA">
+  <meta name="application-name" content="LAMMA">
+
+  <meta name="robots"
+        content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta name="googlebot"
+        content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="لَمّة LAMMA">
+  <meta property="og:title"
+        content="لَمّة LAMMA | مكان يجمعنا">
+  <meta property="og:description"
+        content="دردش مع أصحابك، تواصل، شارك اللحظات الجميلة واصنع ذكريات جديدة في مجتمع لَمّة.">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title"
+        content="لَمّة LAMMA | مكان يجمعنا">
+  <meta name="twitter:description"
+        content="مجتمع عربي يجمع الأصدقاء. دردشة عامة وخاصة وتواصل في مكان واحد.">
+
+  <!-- تحسين ظهور الموقع على الأجهزة -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LAMMA">
+
+  <!-- أيقونة الموقع -->
+  <link rel="icon"
+        type="image/jpeg"
+        href="assets/lamma.jpg">
+
+  <link rel="apple-touch-icon"
+        href="assets/lamma.jpg">
+
+  <!-- تحسين تحميل الخطوط -->
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- ملف التصميم الأصلي -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- بيانات تعريف التطبيق لمحركات البحث -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "لَمّة LAMMA",
+    "description": "منصة تواصل اجتماعي عربية تتيح الدردشة العامة والمحادثات الخاصة والتواصل مع الأصدقاء.",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ar",
+    "browserRequirements": "Requires JavaScript"
+  }
+  </script>
+
+  <!-- ملفات JavaScript الأصلية -->
+  <script src="firebase-config.js" defer></script>
+  <script src="app.js" defer></script>
+
 </head>
 
 <body>
 
 <!-- المشهد الخلفي -->
 <div class="ambient-scene" aria-hidden="true">
+
   <div class="ambient-orb orb-one"></div>
   <div class="ambient-orb orb-two"></div>
   <div class="ambient-orb orb-three"></div>
@@ -41,6 +108,7 @@
     <span></span><span></span><span></span>
     <span></span><span></span><span></span>
   </div>
+
 </div>
 
 <main class="app">
@@ -49,28 +117,41 @@
   <header class="topbar">
 
     <div class="brand">
+
       <div class="brand-logo-wrap">
+
         <img src="assets/lamma.jpg"
-             alt="شعار لمة"
+             alt="شعار منصة لَمّة LAMMA"
              class="brand-image">
+
         <span class="brand-glow"></span>
+
       </div>
 
       <div class="brand-copy">
+
         <h1>لَمّة <span>LAMMA</span></h1>
+
         <small>مكان يجمعنا</small>
+
       </div>
+
     </div>
 
     <div class="header-right">
+
       <div class="header-tag">
         <span class="header-tag-dot"></span>
         مجتمعك في مكان واحد
       </div>
 
-      <span class="status" id="status" role="status">
+      <span class="status"
+            id="status"
+            role="status"
+            aria-live="polite">
         جاري التحميل...
       </span>
+
     </div>
 
   </header>
@@ -86,8 +167,11 @@
       <div class="hero-decoration hero-decoration-two"></div>
 
       <div class="hero-badge">
+
         <span class="hero-badge-icon">✦</span>
+
         <span>مساحتك الخاصة للتواصل</span>
+
       </div>
 
       <div class="hero-visual">
@@ -96,24 +180,32 @@
         <div class="hero-orbit orbit-b"></div>
 
         <div class="hero-image-frame">
+
           <img src="assets/lamma.jpg"
-               alt="شعار مجتمع لمة">
+               alt="شعار مجتمع لَمّة">
+
         </div>
 
         <div class="floating-card floating-card-top">
+
           <span class="floating-icon">💬</span>
+
           <div>
             <b>لحظات جميلة</b>
             <small>ابدأ محادثة جديدة</small>
           </div>
+
         </div>
 
         <div class="floating-card floating-card-bottom">
+
           <span class="floating-icon">💜</span>
+
           <div>
             <b>أصحابك أقرب</b>
             <small>المسافة مش مهمة</small>
           </div>
+
         </div>
 
         <div class="floating-symbol symbol-one">✦</div>
@@ -123,7 +215,10 @@
       </div>
 
       <div class="hero-text">
-        <span class="hero-eyebrow">WELCOME TO LAMMA</span>
+
+        <span class="hero-eyebrow">
+          WELCOME TO LAMMA
+        </span>
 
         <h2>
           الكلام الحلو
@@ -131,12 +226,16 @@
         </h2>
 
         <p>
-          دردش، اضحك، شارك لحظاتك،
+          لَمّة LAMMA هي مساحة اجتماعية عربية
+          تجمعك بأصحابك. دردش، اضحك، شارك لحظاتك،
+          واستمتع بالمحادثات العامة والخاصة
           وخلي أصحابك دايمًا أقرب ليك.
         </p>
+
       </div>
 
       <div class="hero-features">
+
         <div class="hero-feature">
           <span>✉</span>
           <b>رسائل</b>
@@ -155,6 +254,7 @@
           <span>♧</span>
           <b>أصدقاء</b>
         </div>
+
       </div>
 
     </div>
@@ -172,8 +272,13 @@
           </div>
 
           <div class="login-heading-text">
-            <span class="login-kicker">YOUR SOCIAL SPACE</span>
+
+            <span class="login-kicker">
+              YOUR SOCIAL SPACE
+            </span>
+
             <h2>أهلاً بيك في لَمّة</h2>
+
           </div>
 
         </div>
@@ -192,6 +297,7 @@
           </label>
 
           <div class="input-wrapper">
+
             <span class="input-icon" aria-hidden="true">♙</span>
 
             <input
@@ -200,6 +306,7 @@
               maxlength="40"
               autocomplete="nickname"
               required>
+
           </div>
 
           <button class="primary login-primary"
@@ -215,9 +322,11 @@
 
 
         <div class="login-separator">
+
           <span></span>
           <small>أو سجل دخولك باستخدام</small>
           <span></span>
+
         </div>
 
 
@@ -250,7 +359,9 @@
                  class="email-panel"
                  hidden>
 
-          <div class="auth-tabs" role="group" aria-label="طريقة التسجيل">
+          <div class="auth-tabs"
+               role="group"
+               aria-label="طريقة التسجيل">
 
             <button type="button"
                     id="emailSignInTab"
@@ -404,8 +515,10 @@
 
 
         <div class="login-footer">
+
           <span class="footer-shield">◇</span>
           <span>أهلاً بيك في مجتمع لَمّة</span>
+
         </div>
 
       </div>
@@ -460,9 +573,12 @@
                 type="button">
 
           <div class="room-image-wrap">
+
             <img src="assets/lamma.jpg"
                  alt="صورة الغرفة العامة">
+
             <span class="room-online-dot"></span>
+
           </div>
 
           <span>
@@ -476,17 +592,21 @@
 
 
         <div class="side-heading">
+
           <h2>الدردشة الخاصة</h2>
           <span>🔒</span>
+
         </div>
 
 
         <div class="search-wrapper">
+
           <span aria-hidden="true">⌕</span>
 
           <input id="peopleSearch"
                  placeholder="ابحث عن اسم..."
                  aria-label="ابحث عن مستخدم">
+
         </div>
 
 
@@ -498,8 +618,10 @@
       </div>
 
       <div class="sidebar-footer">
+
         <span class="sidebar-footer-dot"></span>
         <small>أنت في مجتمع لَمّة</small>
+
       </div>
 
     </aside>
@@ -537,8 +659,13 @@
 
 
         <div class="room-details">
+
           <h2 id="roomTitle">الغرفة العامة</h2>
-          <small id="roomSubtitle">الرسائل مرئية للجميع</small>
+
+          <small id="roomSubtitle">
+            الرسائل مرئية للجميع
+          </small>
+
         </div>
 
 
@@ -562,10 +689,13 @@
            hidden>
 
         <div>
+
           <b>خلفية المحادثة</b>
+
           <small>
             التغيير عندك فقط · لكل محادثة خلفية مستقلة
           </small>
+
         </div>
 
         <div id="themeOptions"
@@ -598,6 +728,7 @@
              hidden>
 
           <div class="panel-title">
+
             <b>الإيموجي</b>
 
             <button class="close-button"
@@ -606,6 +737,7 @@
                     aria-label="إغلاق">
               ×
             </button>
+
           </div>
 
           <div id="emojiGrid"
