@@ -180,89 +180,245 @@ button { transition: transform .15s ease, background-color .15s ease, border-col
 }
 /* ===== رسائل لَمّة على قد الكلام ===== */
 
+/* ===== LAMMA ROYAL NEON ===== */
+
+body {
+  background:
+    radial-gradient(circle at 85% 10%, #522080 0%, transparent 35%),
+    radial-gradient(circle at 10% 90%, #382052 0%, transparent 40%),
+    #090711;
+  color: #fff;
+}
+
+/* الإطار الرئيسي */
+.app {
+  padding: 16px;
+  max-width: 1600px;
+}
+
+/* تقسيم الواجهة */
+.chat-layout:not([hidden]) {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  height: calc(100dvh - 135px);
+  min-height: 0;
+}
+
+/* الهيدر */
+.topbar {
+  background: linear-gradient(135deg, #35204f, #171021);
+  border: 1px solid #b782ff;
+  border-radius: 22px;
+  box-shadow:
+    0 0 18px #a34cff55,
+    inset 0 1px 8px #d6a2ff33;
+}
+
+/* قائمة الأعضاء */
+.sidebar {
+  background: linear-gradient(160deg, #2e1b42, #130d20);
+  border: 1px solid #a76aff;
+  border-radius: 22px;
+  box-shadow:
+    0 0 18px #9747ff44,
+    inset 0 0 20px #a34cff15;
+}
+
+/* قسم المحادثة */
+.conversation {
+  background: #130d20;
+  border: 1px solid #b77aff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 0 22px #9b4dff55,
+    0 0 45px #782bca22;
+}
+
+/* رأس الشات */
+.chat-header {
+  background: linear-gradient(
+    110deg, #44235e, #241432, #352044
+  );
+  border-bottom: 1px solid #b982ff;
+  box-shadow: 0 4px 18px #a34cff33;
+  position: relative;
+  z-index: 2;
+}
+
+.room-details h2 {
+  color: #ffdc91;
+  text-shadow: 0 0 12px #ffbf6666;
+}
+
+/* خلفية الرسائل */
 .messages {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
+  padding: 20px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 90% 15%, #44205e66, transparent 45%),
+    radial-gradient(circle at 10% 80%, #32194c66, transparent 40%),
+    #130e20;
 }
 
-/* الحاوية الخارجية بدون إطار */
-.messages .message:has(.message-bubble, .bubble, .msg) {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+/* الرسائل على قد الكلام */
+.messages .message,
+.messages .message-bubble,
+.messages .bubble,
+.messages .msg {
   width: fit-content;
-  max-width: 85%;
-  min-width: 0;
+  max-width: min(85%, 480px);
+  height: auto;
+  padding: 9px 15px;
+  position: relative;
+  border-radius: 17px;
+  background: linear-gradient(
+    135deg, #42265e, #271736
+  );
+  border: 1px solid #c48cff;
+  color: #fff;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 0 8px #b45aff55,
+    inset 0 1px 3px #ffffff22;
+}
+
+/* إزالة الإطار المكرر */
+.messages .message:has(.message-bubble, .bubble, .msg) {
   padding: 0;
-  margin: 4px 0;
-  background: none;
-  border: none;
+  border: 0;
+  background: transparent;
   box-shadow: none;
 }
 
-/* الفقاعة الفعلية */
-.messages .message:not(:has(.message-bubble, .bubble, .msg)),
-.messages .message-bubble:not(:has(.bubble, .msg)),
-.messages .bubble:not(:has(.msg)),
-.messages .msg {
-  position: relative;
-  display: block;
-  width: fit-content !important;
-  max-width: min(85%, 420px);
-  min-width: 0;
-  height: auto;
-  padding: 7px 13px;
-  margin: 4px 0;
-
-  background: rgba(92, 48, 145, 0.30);
-  border: 1px solid rgba(199, 145, 255, 0.8);
-  border-radius: 16px;
-
-  color: #fff;
-  font-size: 15px;
-  line-height: 1.65;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-
+/* رسائلك */
+.messages .own,
+.messages .mine,
+.messages .self {
+  align-self: flex-end;
+  border-color: #ffcf79;
+  background: linear-gradient(
+    135deg, #633278, #40204f
+  );
   box-shadow:
-    0 0 7px rgba(171, 92, 255, 0.22),
-    inset 0 1px 2px rgba(255, 255, 255, 0.15);
-
-  transition: border-color .18s ease;
+    0 0 10px #ffbf5555,
+    inset 0 1px 4px #ffe2a133;
 }
 
-/* قلب على حافة الرسالة */
+/* القلب المضيء */
 .messages .message:not(:has(.message-bubble, .bubble, .msg))::after,
 .messages .message-bubble:not(:has(.bubble, .msg))::after,
 .messages .bubble:not(:has(.msg))::after,
 .messages .msg::after {
   content: "♥";
   position: absolute;
-  top: -8px;
-  right: 10px;
-  font-size: 12px;
-  line-height: 1;
-  color: #e9adff;
-  text-shadow: 0 0 6px #c16aff;
+  top: -9px;
+  right: 12px;
+  font-size: 14px;
+  color: #f4b2ff;
+  text-shadow:
+    0 0 6px #e354ff,
+    0 0 12px #b348ff;
   pointer-events: none;
 }
 
-/* رسائلك أنت */
-.messages .own,
-.messages .mine,
-.messages .self {
-  align-self: flex-end;
-}
-
-/* منع تمدد النص */
-.messages .message p,
-.messages .message-bubble p,
-.messages .bubble p,
-.messages .msg p {
+/* النص والتوقيت */
+.messages p {
   margin: 0;
   padding: 0;
-  width: auto;
-  min-width: 0;
+}
+
+.messages small {
+  color: #d5b9ec;
+  font-size: 11px;
+}
+
+/* منطقة الكتابة */
+.compose-area {
+  background: linear-gradient(135deg, #30203f, #1a1228);
+  border-top: 1px solid #a86cff;
+  box-shadow: 0 -5px 18px #a34cff22;
+}
+
+.composer input {
+  background: #120d1e;
+  border: 1px solid #a86cff;
+  color: white;
+  border-radius: 16px;
+}
+
+.composer input:focus {
+  box-shadow: 0 0 15px #b45aff66;
+}
+
+/* زر الإرسال */
+.send-button {
+  background: linear-gradient(135deg, #8638dc, #c154ee);
+  border: 1px solid #e0b2ff;
+  color: white;
+  box-shadow: 0 0 15px #a84dff77;
+}
+
+/* الغرف */
+.room-button {
+  background: linear-gradient(135deg, #38204d, #21142f);
+  border: 1px solid #8956bd;
+}
+
+.room-button.selected,
+.room-button:hover {
+  border-color: #ffd477;
+  box-shadow: 0 0 14px #c476ff66;
+}
+
+/* الأعضاء */
+.person-item,
+.person-row,
+.people-list button {
+  background: #281936;
+  border: 1px solid #9a63d0;
+  border-radius: 14px;
+}
+
+/* شاشة الموبايل */
+@media (max-width: 600px) {
+  .app {
+    padding: 8px;
+  }
+
+  .chat-layout:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 85px);
+  }
+
+  .sidebar,
+  .conversation {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .chat-layout:has(.conversation:not([hidden])) .sidebar {
+    display: none;
+  }
+
+  .mobile-back {
+    display: inline-block;
+  }
+
+  .messages {
+    padding: 12px;
+  }
+}
+
+[hidden] {
+  display: none !important;
 }
