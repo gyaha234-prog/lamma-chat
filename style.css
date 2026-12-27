@@ -21,21 +21,76 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  color: var(--text);
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 22px;
-  overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at 10% 10%,#573b8b55,transparent 40%),
-    radial-gradient(ellipse at 90% 85%,#08799b44,transparent 40%),
-    linear-gradient(135deg,#080a12,#151426 55%,#091722);
-  background-attachment: fixed;
+body{
+    margin:0;
+    font-family:"Cairo",sans-serif;
+    color:#fff;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+
+    background:
+    radial-gradient(circle at 20% 20%,rgba(167,139,250,.25),transparent 30%),
+    radial-gradient(circle at 80% 80%,rgba(99,216,255,.20),transparent 30%),
+    radial-gradient(circle at 50% 50%,rgba(241,200,121,.10),transparent 35%),
+    linear-gradient(135deg,#060811,#111827,#060811);
+
+    background-size:200% 200%;
+    animation:bgMove 15s ease infinite;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle,#ffffff22 1px,transparent 1px);
+    background-size:45px 45px;
+    opacity:.25;
+    animation:stars 30s linear infinite;
+    pointer-events:none;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 30% 40%,rgba(167,139,250,.18),transparent 25%),
+    radial-gradient(circle at 70% 60%,rgba(99,216,255,.18),transparent 25%);
+    filter:blur(90px);
+    animation:glow 10s ease-in-out infinite alternate;
+    pointer-events:none;
+}
+
+@keyframes bgMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+@keyframes stars{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-60px);
+    }
+}
+
+@keyframes glow{
+    from{
+        transform:scale(1) rotate(0deg);
+    }
+    to{
+        transform:scale(1.15) rotate(8deg);
+    }
 }
 
 /* إضاءات خلفية متحركة */
