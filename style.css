@@ -1,16 +1,16 @@
 
-:root {
-  color-scheme: dark;
-  --bg: #090b14;
-  --panel: #121522;
-  --surface: #1d2233;
-  --border: #34364d;
-  --text: #f8f5f3;
-  --muted: #aaa9bb;
-  --accent: #f1c879;
-  --purple: #a78bfa;
-  --cyan: #63d8ff;
-  --glass: rgba(255,255,255,.055);
+:root{
+  --bg:#070B18;
+  --panel:#0D1326;
+  --surface:#11182E;
+  --border:#2A3150;
+
+  --text:#F8F9FF;
+  --muted:#A4ACC4;
+
+  --accent:#F8C35B;
+  --purple:#7A4DFF;
+  --cyan:#2F8CFF;
 }
 
 * { box-sizing: border-box; }
@@ -30,13 +30,13 @@ body{
     position:relative;
 
     background:
-    radial-gradient(circle at 20% 20%,rgba(167,139,250,.25),transparent 30%),
-    radial-gradient(circle at 80% 80%,rgba(99,216,255,.20),transparent 30%),
-    radial-gradient(circle at 50% 50%,rgba(241,200,121,.10),transparent 35%),
-    linear-gradient(135deg,#060811,#111827,#060811);
+    radial-gradient(circle at 20% 20%,rgba(122,77,255,.28),transparent 30%),
+    radial-gradient(circle at 80% 80%,rgba(47,140,255,.22),transparent 30%),
+    radial-gradient(circle at 50% 50%,rgba(248,195,91,.08),transparent 35%),
+    linear-gradient(135deg,#050816,#0A1022,#050816);
 
     background-size:200% 200%;
-    animation:bgMove 15s ease infinite;
+    animation:bgMove 18s ease infinite;
 }
 
 body::before{
@@ -44,11 +44,11 @@ body::before{
     position:fixed;
     inset:0;
     background:
-    radial-gradient(circle,#ffffff22 1px,transparent 1px);
-    background-size:45px 45px;
-    opacity:.25;
-    animation:stars 30s linear infinite;
+    radial-gradient(circle,#ffffff18 1px,transparent 1px);
+    background-size:55px 55px;
+    opacity:.15;
     pointer-events:none;
+    animation:stars 35s linear infinite;
 }
 
 body::after{
@@ -56,32 +56,23 @@ body::after{
     position:fixed;
     inset:0;
     background:
-    radial-gradient(circle at 30% 40%,rgba(167,139,250,.18),transparent 25%),
-    radial-gradient(circle at 70% 60%,rgba(99,216,255,.18),transparent 25%);
-    filter:blur(90px);
-    animation:glow 10s ease-in-out infinite alternate;
+    radial-gradient(circle at 25% 30%,rgba(122,77,255,.22),transparent 28%),
+    radial-gradient(circle at 75% 70%,rgba(47,140,255,.20),transparent 28%),
+    radial-gradient(circle at 50% 10%,rgba(248,195,91,.10),transparent 35%);
+    filter:blur(120px);
     pointer-events:none;
+    animation:glow 12s ease-in-out infinite alternate;
 }
 
 @keyframes bgMove{
-    0%{
-        background-position:0% 50%;
-    }
-    50%{
-        background-position:100% 50%;
-    }
-    100%{
-        background-position:0% 50%;
-    }
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
 @keyframes stars{
-    from{
-        transform:translateY(0);
-    }
-    to{
-        transform:translateY(-60px);
-    }
+    from{transform:translateY(0);}
+    to{transform:translateY(-80px);}
 }
 
 @keyframes glow{
@@ -89,7 +80,7 @@ body::after{
         transform:scale(1) rotate(0deg);
     }
     to{
-        transform:scale(1.15) rotate(8deg);
+        transform:scale(1.2) rotate(5deg);
     }
 }
 
