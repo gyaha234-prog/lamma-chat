@@ -87,6 +87,12 @@ const themes = [
   ["forest", "الغابة"],
   ["sunset", "الغروب"],
   ["stars", "النجوم"],
+  ["lavender", "لافندر"],
+  ["mint", "نعناع"],
+  ["coffee", "قهوة"],
+  ["night-sky", "سماء الليل"],
+  ["peach", "خوخي"],
+  ["ice", "جليدي"],
 ];
 
 let me = null;
@@ -1581,6 +1587,47 @@ for (const emoji of emojis) {
 
   $("emojiGrid").append(button);
 }
+
+// ===============================
+// ملصقات لَمّة — تُرسل كرسائل عادية ومتوافقة مع Firebase
+// ===============================
+const stickers = [
+  "🥰","😍","😘","🤗","🫶","💜","❤️","💕","💖","💘","💝","💞",
+  "😂","🤣","😹","😎","🤩","🥳","😜","🤪","🙈","🤭","😇","🤓",
+  "😭","🥺","😢","😔","😴","🤔","😮","😱","😡","🤯","😤","🫠",
+  "👏","🙌","👍","👎","🤝","🙏","💪","🫡","✌️","🤟","👋","💐",
+  "🌹","🌷","🌸","🌺","🌻","🦋","🐻","🐼","🐱","🐸","🐥","🦄",
+  "🎉","🎂","🎁","🔥","✨","⭐","💯","☕","🍫","🍓","🍕","🎶"
+];
+
+const stickerGrid = $("stickerGrid");
+for (const sticker of stickers) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "sticker-tile";
+  button.textContent = sticker;
+  button.setAttribute("aria-label", "إرسال ملصق " + sticker);
+  button.onclick = () => {
+    if (!me || !ready || sending || deletingMessage) return;
+    messageInput.value = sticker;
+    updateSend();
+    $("messageForm").requestSubmit();
+    $("stickerPanel").hidden = true;
+    $("stickerButton").setAttribute("aria-expanded", "false");
+  };
+  stickerGrid.append(button);
+}
+
+$("stickerButton").onclick = () => {
+  $("stickerPanel").hidden = !$("stickerPanel").hidden;
+  $("emojiPanel").hidden = true;
+  $("stickerButton").setAttribute("aria-expanded", String(!$("stickerPanel").hidden));
+  $("emojiButton").setAttribute("aria-expanded", "false");
+};
+$("closeStickers").onclick = () => {
+  $("stickerPanel").hidden = true;
+  $("stickerButton").setAttribute("aria-expanded", "false");
+};
 
 $("emojiButton").onclick = () => {
   $("emojiPanel").hidden = !$("emojiPanel").hidden;
